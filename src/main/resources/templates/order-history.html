@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout (~{::title}, ~{::section})}">
+<head>
+    <title>Your Order History</title>
+</head>
+<body>
+
+<section>
+    <div class="container my-5">
+        <h2 class="mb-4">Order History</h2>
+
+        <div th:if="${orders.isEmpty()}" class="alert alert-info">
+            You have not placed any orders yet.
+        </div>
+
+        <div th:unless="${orders.isEmpty()}" class="list-group">
+
+            <div th:each="order : ${orders}" class="list-group-item list-group-item-action mb-3 shadow-sm">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1 text-primary" th:text="'Order #' + ${order.id}">Order #12345</h5>
+                    <small th:text="${#dates.format(order.orderDate, 'dd-MMM-yyyy HH:mm')}">Date: 01-Jan-2025 10:30</small>
+                </div>
+
+                <p class="mb-2">
+                    <span class="font-weight-bold">Total:</span>
+                    <span th:text="${#numbers.formatCurrency(order.totalAmount)}">$99.99</span>
+                </p>
+
+                <small class="d-block mt-2 font-weight-bold">Items:</small>
+                <ul class="list-unstyled">
+                    <li th:each="item : ${order.orderItems}">
+                        - <span th:text="${item.product.name}">Book Title</span>
+                        (<span th:text="${item.quantity}">2</span> x
+                        <span th:text="${#numbers.formatCurrency(item.priceAtPurchase)}">$10.00</span>)
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
